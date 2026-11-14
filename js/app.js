@@ -144,3 +144,6 @@ displayResources(
 );
 
 setupResourceFilters();
+
+// Display saved bookmarks when the page loads
+displayBookmarks();

@@ -1,4 +1,4 @@
-function displayResources(resources, container) {
+function displayResources(resources, container, emptyMessage = "No matching resources found.") {
 
     // Clear old resources
     container.textContent = "";
@@ -9,12 +9,15 @@ function displayResources(resources, container) {
         const message = document.createElement("p");
 
         message.className = "no-resources";
-        message.textContent = "No matching resources found.";
+        message.textContent = emptyMessage;
 
         container.appendChild(message);
 
         return;
     }
+
+    // Get saved bookmark IDs
+    const bookmarkedIds = PortalStorage.get("bookmarkedResources", []);
 
     // Create a card for each resource
     resources.forEach(function(resource) {
@@ -37,15 +40,87 @@ function displayResources(resources, container) {
         description.className = "resource-description";
         description.textContent = resource.description;
 
+        // Create bookmark button
+        const bookmarkButton = document.createElement("button");
+
+        bookmarkButton.type = "button";
+        bookmarkButton.className = "bookmark-btn";
+
+        const isBookmarked = bookmarkedIds.includes(resource.id);
+
+        bookmarkButton.textContent = isBookmarked
+            ? "Remove Bookmark"
+            : "Add to Bookmarks";
+
+        // Handle bookmark button click
+        bookmarkButton.addEventListener("click", function() {
+
+            toggleBookmark(resource.id, resources, container);
+
+        });
+
         card.appendChild(category);
         card.appendChild(title);
         card.appendChild(subject);
         card.appendChild(description);
+        card.appendChild(bookmarkButton);
 
         container.appendChild(card);
     });
 }
 
+
+// Add or remove a bookmark
+function toggleBookmark(resourceId, resources, container) {
+
+    const bookmarkedIds = PortalStorage.get("bookmarkedResources", []);
+
+    const isAlreadyBookmarked = bookmarkedIds.includes(resourceId);
+
+    let updatedBookmarks;
+
+    if (isAlreadyBookmarked) {
+
+        updatedBookmarks = bookmarkedIds.filter(function(id) {
+            return id !== resourceId;
+        });
+
+    } else {
+
+        updatedBookmarks = [...bookmarkedIds, resourceId];
+
+    }
+
+    // Save updated bookmarks
+    PortalStorage.save("bookmarkedResources", updatedBookmarks);
+
+    // Refresh the current resource list
+    displayResources(resources, container);
+
+    // Refresh the bookmarks section
+    displayBookmarks();
+}
+
+
+// Display saved bookmarks
+function displayBookmarks() {
+
+    const bookmarkContainer = document.getElementById("bookmarked-resources");
+
+    const bookmarkedIds = PortalStorage.get("bookmarkedResources", []);
+
+    const bookmarkedResources = academicResources.filter(function(resource) {
+
+        return bookmarkedIds.includes(resource.id);
+
+    });
+
+    displayResources(
+        bookmarkedResources,
+        bookmarkContainer,
+        "No bookmarked resources yet."
+    );
+}
 
 // Add categories and subjects to dropdowns
 function setupResourceFilters() {
