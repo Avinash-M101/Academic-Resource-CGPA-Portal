@@ -130,6 +130,9 @@ function setupResourceFilters() {
     const subjectFilter = document.getElementById("subject-filter");
     const resourceContainer = document.getElementById("all-resources");
 
+    categoryFilter.innerHTML = '<option value="">All Categories</option>';
+    subjectFilter.innerHTML = '<option value="">All Subjects</option>';
+
     const categories = [];
     const subjects = [];
 

@@ -66,6 +66,7 @@ function addSubjectRow() {
     `;
 
     subjectList.appendChild(row);
+    clearSGPAResult(); // Clear previous result when a new row is added
 
     // Remove subject row
     const removeButton = row.querySelector(".remove-subject-btn");

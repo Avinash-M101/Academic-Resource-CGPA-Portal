@@ -325,22 +325,9 @@ body {
     margin-bottom: 8px;
 }
 
-.bookmark-btn {
-    background-color: #eff6ff;
-    color: #2563eb;
-    border: 1px solid #bfdbfe;
-    padding: 8px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 600;
-    margin-top: 15px;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
 
 .bookmark-btn:hover {
-    background-color: #2563eb;
-    color: white;
+    background-color: #1d4ed8;
 }
 
 .bookmark-btn:focus-visible {
@@ -486,10 +473,6 @@ body {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
 } */
 
-.resource-card h3 {
-    font-size: 17px;
-    margin: 14px 0 8px;
-}
 
 .resource-subject {
     color: #2563eb;
@@ -506,13 +489,13 @@ body {
 
 /* Message when resources are unavailable */
 
-.no-resources {
+/* .no-resources {
     color: #64748b;
     background-color: #ffffff;
     padding: 25px;
     border-radius: 10px;
     text-align: center;
-}
+} */
 
 
 /* Mobile layout */
@@ -737,14 +720,6 @@ body {
 }
 
 
-/* Calculator Message */
-
-.calculator-message {
-    color: #dc2626;
-    font-size: 14px;
-    margin-top: 15px;
-}
-
 
 /* SGPA Result */
 
@@ -767,13 +742,6 @@ body {
     color: #2563eb;
     font-size: 36px;
     margin-bottom: 8px;
-}
-
-
-/* Hide Elements */
-
-.hidden {
-    display: none;
 }
 
 
@@ -869,13 +837,11 @@ body {
     border: none;
     border-radius: 6px;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
 
-.bookmark-btn:hover {
-    background-color: #1d4ed8;
-}
 
 /* STUDENT PROFILE */
 
@@ -915,19 +881,27 @@ body {
 }
 
 .profile-field input,
-.profile-field select {
+.profile-field select,
+.profile-field textarea {
     width: 100%;
-    padding: 12px;
+    padding: 11px 13px;
     border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border-radius: 8px;
     font-size: 14px;
+    background-color: #ffffff;
+    color: #1e293b;
     outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .profile-field input:focus,
-.profile-field select:focus {
+.profile-field select:focus,
+.profile-field textarea:focus {
     border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
+
+
 
 .saved-profile {
     margin-top: 25px;
@@ -955,30 +929,11 @@ body {
 }
 
 
-.profile-field input,
-.profile-field select,
-.profile-field textarea {
-    width: 100%;
-    padding: 11px 13px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 14px;
-    background-color: #ffffff;
-    color: #1e293b;
-    outline: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.profile-field input:focus,
-.profile-field select:focus,
-.profile-field textarea:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-}
 
 
 /* Calculator Messages */
 .calculator-message {
+    color: #dc2626;
     padding: 12px 15px;
     margin-top: 15px;
     border-radius: 8px;
