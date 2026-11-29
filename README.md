@@ -38,27 +38,27 @@ Project Screenshots
 
 Dashboard
 
-"Dashboard" (screenshots/dashboard.png)
+"Dashboard" (screenshotsOfProject/dashboard.png)
 
 Academic Resources
 
-"Academic Resources" (screenshots/resources.png)
+"Academic Resources" (screenshotsOfProject/resources.png)
 
 SGPA Calculator
 
-"SGPA Calculator" (screenshots/sgpa-calculator.png)
+"SGPA Calculator" (screenshotsOfProject/sgpa-calculator.png)
 
 Overall CGPA Calculator
 
-"Overall CGPA Calculator" (screenshots/overall-cgpa.png)
+"Overall CGPA Calculator" (screenshotsOfProject/overall-cgpa.png)
 
 Bookmarks
 
-"Bookmarks" (screenshots/bookmarks.png)
+"Bookmarks" (screenshotsOfProject/bookmarks.png)
 
 Student Profile
 
-"Student Profile" (screenshots/profile.png)
+"Student Profile" (screenshotsOfProject/profile.png)
 
 ---
 
@@ -158,4 +158,4 @@ Author
 
 Avinash Kumar
 
-Developed as a student web development project.
+Developed as a student web development project. 
