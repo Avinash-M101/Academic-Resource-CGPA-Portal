@@ -10,6 +10,7 @@ const pageTitle = document.getElementById("page-title");
 const pageSubtitle = document.getElementById("page-subtitle");
 
 
+
 // Information for each page
 const pageDetails = {
     dashboard: {
